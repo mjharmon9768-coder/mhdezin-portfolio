@@ -1,0 +1,84 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-deep: #050514;
+  --color-surface: #40404a;
+  --color-light: #dfe3e3;
+  --color-accent: #ff7300;
+  --color-mute: #bcbcc0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--color-light);
+  color: var(--color-deep);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: var(--color-accent);
+  color: var(--color-deep);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+.will-change-transform {
+  will-change: transform, opacity;
+}
+
+/* Side rail offset when past Home */
+:root {
+  --side-nav-w: 0px;
+}
+
+:root.has-side-nav {
+  --side-nav-w: 7.5rem;
+}
+
+@media (min-width: 768px) {
+  :root.has-side-nav {
+    --side-nav-w: 11rem;
+  }
+}
+
+.site-content {
+  padding-left: var(--side-nav-w);
+  transition: padding-left 0.95s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
